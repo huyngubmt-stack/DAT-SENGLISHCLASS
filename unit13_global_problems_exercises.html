@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 13 – Global Problems · Vocabulary Exercises</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f1eb;
+  --card: #ffffff;
+  --blue: #1e3a5f;
+  --blue-light: #e8eef5;
+  --blue-mid: #2d5a8e;
+  --teal: #0e7490;
+  --teal-light: #e0f2f9;
+  --red: #b91c1c;
+  --red-light: #fee2e2;
+  --green: #15803d;
+  --green-light: #f0fdf4;
+  --amber: #b45309;
+  --amber-light: #fef3c7;
+  --border: #d6d0c4;
+  --text: #1a1a1a;
+  --muted: #6b7280;
+  --radius: 10px;
+  --shadow: 0 2px 16px rgba(0,0,0,0.07);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); font-family: 'Source Sans 3', sans-serif; color: var(--text); padding: 28px 18px 70px; }
+
+/* HEADER */
+.page-header { max-width: 860px; margin: 0 auto 10px; }
+.unit-tag { display: inline-block; background: var(--blue); color: white; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; border-radius: 5px; padding: 3px 10px; margin-bottom: 10px; }
+.page-header h1 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--blue); margin-bottom: 4px; }
+.page-header p { color: var(--muted); font-size: 0.92rem; }
+
+/* SCORE */
+.topbar { max-width: 860px; margin: 16px auto 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.score-pill { background: var(--card); border: 1.5px solid var(--border); border-radius: 30px; padding: 7px 20px; font-size: 0.9rem; font-weight: 700; color: var(--blue); display: flex; gap: 16px; }
+.score-pill span { font-weight: 400; color: var(--muted); }
+.progress-bg { flex: 1; height: 7px; background: var(--border); border-radius: 99px; overflow: hidden; min-width: 120px; }
+.progress-fill { height: 100%; background: var(--blue-mid); border-radius: 99px; transition: width 0.4s; width: 0%; }
+
+/* TABS */
+.tabs { max-width: 860px; margin: 0 auto 26px; display: flex; gap: 5px; border-bottom: 2px solid var(--border); flex-wrap: wrap; }
+.tab-btn { padding: 9px 16px; border: none; background: none; font-family: inherit; font-size: 0.86rem; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; border-radius: 6px 6px 0 0; transition: all 0.15s; }
+.tab-btn:hover { color: var(--blue); background: var(--blue-light); }
+.tab-btn.active { color: var(--blue); border-bottom-color: var(--blue); background: var(--blue-light); }
+
+/* SECTION */
+.section { max-width: 860px; margin: 0 auto; display: none; }
+.section.active { display: block; }
+.sec-title { font-family: 'Playfair Display', serif; font-size: 1.22rem; color: var(--blue); margin-bottom: 4px; }
+.sec-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 20px; line-height: 1.5; }
+
+/* CARDS */
+.ex-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 13px; box-shadow: var(--shadow); }
+.q-num { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-bottom: 6px; }
+.q-text { font-size: 0.97rem; line-height: 1.7; margin-bottom: 13px; }
+
+/* INPUTS */
+.fitb-input { padding: 7px 12px; border: 1.5px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 0.94rem; width: 200px; outline: none; transition: border-color 0.2s; }
+.fitb-input:focus { border-color: var(--blue); }
+.fitb-input.correct { border-color: var(--green); background: var(--green-light); color: var(--green); }
+.fitb-input.wrong { border-color: var(--red); background: var(--red-light); color: var(--red); }
+
+/* MC BUTTONS */
+.mc-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media(max-width:520px){ .mc-options { grid-template-columns: 1fr; } }
+.mc-btn { padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 8px; background: var(--card); font-family: inherit; font-size: 0.91rem; text-align: left; cursor: pointer; transition: all 0.15s; display: flex; gap: 10px; align-items: flex-start; }
+.mc-btn:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-light); }
+.mc-btn.correct { border-color: var(--green); background: var(--green-light); color: var(--green); font-weight: 600; }
+.mc-btn.wrong { border-color: var(--red); background: var(--red-light); color: var(--red); }
+.mc-btn:disabled { cursor: default; }
+.mc-letter { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #e5e7eb; font-size: 0.76rem; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+.mc-btn.correct .mc-letter { background: var(--green); color: white; }
+.mc-btn.wrong .mc-letter { background: var(--red); color: white; }
+
+/* DRAG / CLICK MATCH */
+.match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }
+@media(max-width:520px){ .match-grid { grid-template-columns: 1fr; } }
+.match-col { display: flex; flex-direction: column; gap: 8px; }
+.match-label { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 2px; }
+.match-item { padding: 9px 14px; border: 1.5px solid var(--border); border-radius: 8px; background: var(--card); font-size: 0.91rem; cursor: pointer; transition: all 0.15s; user-select: none; }
+.match-item:hover:not(.used):not(.matched) { border-color: var(--blue); background: var(--blue-light); }
+.match-item.selected { border-color: var(--blue); background: var(--blue-light); font-weight: 600; }
+.match-item.matched { border-color: var(--green); background: var(--green-light); color: var(--green); font-weight: 600; pointer-events: none; }
+.match-item.wrong-flash { border-color: var(--red); background: var(--red-light); }
+.match-item.used { opacity: 0.35; pointer-events: none; }
+
+/* WORD-TABLE */
+.word-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-bottom: 4px; }
+.word-table th { background: var(--blue); color: white; padding: 10px 14px; text-align: left; font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase; }
+.word-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.word-table tr:last-child td { border-bottom: none; }
+.word-table tr:nth-child(even) td { background: #f9f8f6; }
+.given { font-style: italic; color: var(--blue-mid); font-weight: 600; }
+.shade { background: #e5e7eb !important; }
+.tbl-input { border: none; border-bottom: 1.5px solid var(--border); background: transparent; font-family: inherit; font-size: 0.92rem; width: 140px; outline: none; padding: 2px 4px; transition: border-color 0.2s; }
+.tbl-input:focus { border-bottom-color: var(--blue); }
+.tbl-input.correct { border-bottom-color: var(--green); color: var(--green); font-weight: 600; }
+.tbl-input.wrong { border-bottom-color: var(--red); color: var(--red); }
+
+/* HEADLINE PILLS */
+.headline-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media(max-width:520px){ .headline-grid { grid-template-columns: 1fr; } }
+.headline-card { border: 1.5px solid var(--border); border-radius: 8px; padding: 14px 16px; background: var(--card); }
+.headline-text { font-weight: 700; font-size: 0.97rem; margin-bottom: 10px; line-height: 1.4; text-transform: uppercase; letter-spacing: 0.01em; }
+.hl-select { width: 100%; padding: 7px 10px; border: 1.5px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 0.88rem; background: white; cursor: pointer; outline: none; }
+.hl-select.correct { border-color: var(--green); background: var(--green-light); color: var(--green); }
+.hl-select.wrong { border-color: var(--red); background: var(--red-light); color: var(--red); }
+
+/* FEEDBACK */
+.feedback { margin-top: 9px; font-size: 0.87rem; font-weight: 600; min-height: 18px; }
+.feedback.correct { color: var(--green); }
+.feedback.wrong { color: var(--red); }
+
+/* BUTTONS */
+.check-btn { margin-top: 16px; padding: 9px 22px; background: var(--blue); color: white; border: none; border-radius: 6px; font-family: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+.check-btn:hover { background: #122540; }
+.reset-btn { padding: 9px 20px; background: white; color: var(--blue); border: 1.5px solid var(--blue); border-radius: 6px; font-family: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; margin-left: 8px; transition: background 0.2s; }
+.reset-btn:hover { background: var(--blue-light); }
+.result-msg { font-size: 0.92rem; color: var(--blue); font-weight: 700; }
+
+/* WORD BANK */
+.word-bank { background: var(--teal-light); border: 1px solid #a5d8e8; border-radius: 8px; padding: 11px 16px; margin-bottom: 20px; font-size: 0.88rem; line-height: 1.9; }
+.word-bank strong { color: var(--teal); display: block; margin-bottom: 4px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.word-bank em { margin-right: 14px; color: #1c4f5e; font-style: normal; font-weight: 600; }
+
+.section-actions { display: flex; align-items: center; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+
+/* LANGUAGE HELP BOX */
+.lang-box { background: var(--amber-light); border: 1.5px solid #fcd34d; border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; font-size: 0.9rem; line-height: 1.6; }
+.lang-box strong { color: var(--amber); }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="unit-tag">Unit 13 · English Vocabulary in Use</div>
+  <h1>🌍 Global Problems</h1>
+  <p>6 interactive exercises · Disasters · People · Diseases · Word forms</p>
+</div>
+
+<div class="topbar">
+  <div class="score-pill">Score: <strong id="totalScore">0</strong> / <span id="totalPossible">—</span></div>
+  <div class="progress-bg"><div class="progress-fill" id="progFill"></div></div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active"  onclick="showTab('ex1')">① Identify the Disaster</button>
+  <button class="tab-btn" onclick="showTab('ex2')">② Word Forms</button>
+  <button class="tab-btn" onclick="showTab('ex3')">③ Headlines</button>
+  <button class="tab-btn" onclick="showTab('ex4')">④ People Vocabulary</button>
+  <button class="tab-btn" onclick="showTab('ex5')">⑤ Which Disease?</button>
+  <button class="tab-btn" onclick="showTab('ex6')">⑥ Injure vs Damage</button>
+</div>
+
+<!-- ══════════════════════
+  EX 1 — IDENTIFY DISASTER
+══════════════════════ -->
+<div class="section active" id="ex1">
+  <div class="sec-title">Exercise 1 — Identify the Disaster</div>
+  <div class="sec-sub">Read each clue and choose the correct type of natural disaster or tragedy from the options.</div>
+  <div id="ex1-container"></div>
+  <div class="section-actions">
+    <span class="result-msg" id="ex1-result"></span>
+  </div>
+</div>
+
+<!-- ══════════════════════
+  EX 2 — WORD FORMS
+══════════════════════ -->
+<div class="section" id="ex2">
+  <div class="sec-title">Exercise 2 — Word Forms</div>
+  <div class="sec-sub">Complete the table with the correct verb, noun (thing/idea), and noun (person) forms. Shaded cells mean no answer is needed.</div>
+  <div class="ex-card">
+    <table class="word-table">
+      <thead><tr><th>Verb</th><th>Noun: thing or idea</th><th>Noun: person</th></tr></thead>
+      <tbody id="wf-tbody"></tbody>
+    </table>
+  </div>
+  <div class="section-actions">
+    <button class="check-btn" onclick="checkWF()">Check Answers</button>
+    <button class="reset-btn" onclick="resetWF()">Reset</button>
+    <span class="result-msg" id="wf-result"></span>
+  </div>
+</div>
+
+<!-- ══════════════════════
+  EX 3 — HEADLINES
+══════════════════════ -->
+<div class="section" id="ex3">
+  <div class="sec-title">Exercise 3 — Headlines</div>
+  <div class="sec-sub">For each news headline, decide: is the situation getting <strong>worse</strong>, getting <strong>better</strong>, has a disaster <strong>happened</strong>, or has it been <strong>avoided / prevented</strong>?</div>
+  <div class="headline-grid" id="hl-container"></div>
+  <div class="section-actions">
+    <button class="check-btn" onclick="checkHL()">Check Answers</button>
+    <button class="reset-btn" onclick="resetHL()">Reset</button>
+    <span class="result-msg" id="hl-result"></span>
+  </div>
+</div>
+
+<!-- ══════════════════════
+  EX 4 — PEOPLE VOCAB
+══════════════════════ -->
+<div class="section" id="ex4">
+  <div class="sec-title">Exercise 4 — People in Disasters</div>
+  <div class="sec-sub">Fill in each blank with the correct word. Use the word bank for help.</div>
+  <div class="word-bank">
+    <strong>Word bank</strong>
+    <em>victims</em><em>refugees</em><em>casualties</em><em>survivors</em><em>dead</em><em>wounded</em><em>migrants</em>
+  </div>
+  <div id="ex4-container"></div>
+  <div class="section-actions">
+    <button class="check-btn" onclick="checkPeople()">Check Answers</button>
+    <button class="reset-btn" onclick="resetPeople()">Reset</button>
+    <span class="result-msg" id="ex4-result"></span>
+  </div>
+</div>
+
+<!-- ══════════════════════
+  EX 5 — DISEASES
+══════════════════════ -->
+<div class="section" id="ex5">
+  <div class="sec-title">Exercise 5 — Which Disease?</div>
+  <div class="sec-sub">Match each description to the correct disease. Click a description on the left, then click the disease on the right.</div>
+  <div class="ex-card">
+    <div class="match-grid">
+      <div class="match-col">
+        <div class="match-label">Description</div>
+        <div id="disease-left"></div>
+      </div>
+      <div class="match-col">
+        <div class="match-label">Disease</div>
+        <div id="disease-right"></div>
+      </div>
+    </div>
+  </div>
+  <div class="section-actions">
+    <button class="reset-btn" onclick="resetDisease()" style="margin-left:0">Reset</button>
+    <span class="result-msg" id="dis-result"></span>
+  </div>
+</div>
+
+<!-- ══════════════════════
+  EX 6 — INJURE VS DAMAGE
+══════════════════════ -->
+<div class="section" id="ex6">
+  <div class="sec-title">Exercise 6 — Injure or Damage?</div>
+  <div class="sec-sub">Choose the correct word to complete each sentence. Remember: <strong>injure</strong> is used for people; <strong>damage</strong> is used for things.</div>
+  <div class="lang-box">
+    💡 <strong>Language Help:</strong> &nbsp;<em>Injure</em> → used about <strong>people</strong>. &nbsp;<em>Damage</em> → used about <strong>things</strong>.<br>
+    ✏ <em>200 people were <strong>injured</strong>. Many buildings were <strong>damaged</strong>.</em>
+  </div>
+  <div id="ex6-container"></div>
+  <div class="section-actions">
+    <span class="result-msg" id="ex6-result"></span>
+  </div>
+</div>
+
+<script>
+/* ─── SCORES ─── */
+let scores = {ex1:0, wf:0, hl:0, ppl:0, dis:0, inj:0};
+let possible = {ex1:8, wf:8, hl:6, ppl:6, dis:5, inj:8};
+
+function updateScore(){
+  const tot = Object.values(scores).reduce((a,b)=>a+b,0);
+  const pos = Object.values(possible).reduce((a,b)=>a+b,0);
+  document.getElementById('totalScore').textContent = tot;
+  document.getElementById('totalPossible').textContent = pos;
+  document.getElementById('progFill').style.width = Math.round(tot/pos*100)+'%';
+}
+
+function showTab(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx=['ex1','ex2','ex3','ex4','ex5','ex6'].indexOf(id);
+  document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+}
+
+/* ════════════════════════
+   EX 1 — IDENTIFY DISASTER
+════════════════════════ */
+const ex1Data = [
+  { clue: "The lava flow destroyed three villages and blocked the main road out of town.", options:["earthquake","volcano","drought","landslide"], correct:1 },
+  { clue: "The aftershock struck at 3:35 pm local time, toppling buildings weakened by the morning tremor.", options:["earthquake","flood","hurricane","explosion"], correct:0 },
+  { clue: "People had boarded up shops and houses during the day before and stayed indoors as winds reached 180 km/h.", options:["tornado","earthquake","drought","famine"], correct:0 },
+  { clue: "Gunfire could be heard all over the town as two armed factions fought for control of the city centre.", options:["epidemic","explosion","civil war","landslide"], correct:2 },
+  { clue: "Witnesses said they saw a fireball fall from the sky before a massive blast destroyed the factory.", options:["volcano","explosion","drought","hurricane"], correct:1 },
+  { clue: "People had to stay on the upper floors and sometimes on the roofs of their homes for three days.", options:["drought","flood","famine","earthquake"], correct:1 },
+  { clue: "The earth is cracked, vegetation has dried up, and reservoirs are at their lowest level in decades.", options:["flood","landslide","drought","epidemic"], correct:2 },
+  { clue: "It happens often in this area of the mountains — rocks and earth suddenly move down the slope, blocking roads and burying cars.", options:["earthquake","landslide","volcano","famine"], correct:1 },
+];
+
+function buildEx1(){
+  const c = document.getElementById('ex1-container');
+  const L = ['A','B','C','D'];
+  ex1Data.forEach((item,i)=>{
+    const opts = item.options.map((o,j)=>`
+      <button class="mc-btn" id="e1-${i}-${j}" onclick="selectEx1(${i},${j})" >
+        <span class="mc-letter">${L[j]}</span><span>${o}</span>
+      </button>`).join('');
+    c.innerHTML += `<div class="ex-card">
+      <div class="q-num">Clue ${i+1}</div>
+      <div class="q-text">💬 "${item.clue}"</div>
+      <div class="mc-options">${opts}</div>
+      <div class="feedback" id="e1fb-${i}"></div>
+    </div>`;
+  });
+}
+let ex1Done = new Array(8).fill(false);
+function selectEx1(q,opt){
+  if(ex1Done[q]) return;
+  ex1Done[q]=true;
+  const corr = ex1Data[q].correct;
+  for(let j=0;j<4;j++){
+    const b=document.getElementById(`e1-${q}-${j}`);
+    b.disabled=true;
+    if(j===corr) b.classList.add('correct');
+    else if(j===opt&&opt!==corr) b.classList.add('wrong');
+  }
+  const fb=document.getElementById(`e1fb-${q}`);
+  if(opt===corr){fb.textContent='✔ Correct! '+ex1Data[q].options[corr];fb.className='feedback correct';scores.ex1++;}
+  else{fb.textContent=`✘ Answer: ${ex1Data[q].options[corr]}`;fb.className='feedback wrong';}
+  const done=ex1Done.filter(Boolean).length;
+  document.getElementById('ex1-result').textContent=done===8?`Score: ${scores.ex1}/8`:`${done}/8 answered`;
+  updateScore();
+}
+buildEx1();
+
+/* ════════════════════════
+   EX 2 — WORD FORMS
+════════════════════════ */
+// [verb, noun-thing, noun-person, shade: 'v'|'n'|'p'|'']
+const wfRows = [
+  { verb:{given:'explode'}, noun:{given:'explosion'}, person:{given:null,shade:true} },
+  { verb:{given:null,shade:true}, noun:{given:null}, person:{given:'survivor'} },
+  { verb:{given:'injure'}, noun:{given:null}, person:{given:null,shade:true} },
+  { verb:{given:'starve'}, noun:{given:null}, person:{given:null,shade:true} },
+  { verb:{given:'erupt'},  noun:{given:null}, person:{given:null,shade:true} },
+  { verb:{given:null}, noun:{given:'refugee',shade:true}, person:{given:null,shade:true} },
+  { verb:{given:null}, noun:{given:'migration'}, person:{given:'migrant'} },
+  { verb:{given:'spread'}, noun:{given:null,shade:true}, person:{given:null,shade:true} },
+];
+const wfAnswers = [
+  { verb:null, noun:null, person:null },      // given
+  { verb:'survive', noun:'survival', person:null }, // given survivor
+  { verb:null, noun:'injury/injuries', person:null },
+  { verb:null, noun:'starvation', person:null },
+  { verb:null, noun:'eruption', person:null },
+  { verb:'take refuge/flee', noun:null, person:null },
+  { verb:'migrate', noun:null, person:null },
+  { verb:null, noun:null, person:null },
+];
+
+function buildWF(){
+  const tb=document.getElementById('wf-tbody');
+  tb.innerHTML='';
+  wfRows.forEach((row,i)=>{
+    const cells=['verb','noun','person'].map(col=>{
+      const cell = row[col];
+      if(cell.shade) return `<td class="shade"></td>`;
+      if(cell.given) return `<td><span class="given">${cell.given}</span></td>`;
+      return `<td><input class="tbl-input" id="wf-${i}-${col}" type="text" placeholder="…" autocomplete="off"></td>`;
+    }).join('');
+    tb.innerHTML+=`<tr>${cells}</tr>`;
+  });
+}
+
+// Acceptable answers map
+const wfAccept = {
+  '1-verb':['survive'],
+  '1-noun':['survival'],
+  '2-noun':['injury','injuries','injury/injuries'],
+  '3-noun':['starvation','starvation/hunger','hunger'],
+  '4-noun':['eruption'],
+  '5-verb':['take refuge','flee','seek refuge','escape'],
+  '6-verb':['migrate'],
+  '6-noun':['migration'],
+};
+
+function checkWF(){
+  let corr=0, total=0;
+  Object.entries(wfAccept).forEach(([key,accepted])=>{
+    const [r,col]=key.split('-');
+    const el=document.getElementById(`wf-${r}-${col}`);
+    if(!el) return;
+    total++;
+    const val=el.value.trim().toLowerCase();
+    const ok=accepted.some(a=>val===a.toLowerCase()||val.replace('/','').includes(a.replace('/','').toLowerCase().slice(0,5)));
+    const exactOk=accepted.some(a=>val===a.toLowerCase());
+    const partialOk=accepted.some(a=>val.length>2&&a.toLowerCase().startsWith(val));
+    if(exactOk||partialOk){el.classList.add('correct');el.classList.remove('wrong');corr++;}
+    else{el.classList.add('wrong');el.classList.remove('correct');el.title=`Answer: ${accepted[0]}`;}
+  });
+  scores.wf=corr;
+  document.getElementById('wf-result').textContent=`Score: ${corr}/${Object.keys(wfAccept).length}`;
+  updateScore();
+}
+
+function resetWF(){
+  scores.wf=0;
+  document.querySelectorAll('[id^="wf-"]').forEach(el=>{
+    if(el.tagName==='INPUT'){el.value='';el.className='tbl-input';el.title='';}
+  });
+  document.getElementById('wf-result').textContent='';
+  updateScore();
+}
+buildWF();
+
+/* ════════════════════════
+   EX 3 — HEADLINES
+════════════════════════ */
+const hlData = [
+  { text:"POISON GAS CLOUD SPREADS",      answer:"getting worse" },
+  { text:"POLICE DEFUSE TERRORIST BOMB",   answer:"avoided / prevented" },
+  { text:"OIL SLICK RECEDES",             answer:"getting better" },
+  { text:"EXPERTS WARN OF CHOLERA TIME BOMB", answer:"getting worse" },
+  { text:"ALL SURVIVE PLANE'S EMERGENCY LANDING", answer:"avoided / prevented" },
+  { text:"FLOOD WARNINGS NOT HEEDED IN TIME",  answer:"disaster happened" },
+];
+const hlOpts=["getting worse","getting better","disaster happened","avoided / prevented"];
+
+function buildHL(){
+  const c=document.getElementById('hl-container');
+  c.innerHTML='';
+  hlData.forEach((item,i)=>{
+    const opts=hlOpts.map(o=>`<option value="${o}">${o}</option>`).join('');
+    c.innerHTML+=`<div class="headline-card">
+      <div class="headline-text">${item.text}</div>
+      <select class="hl-select" id="hl-${i}">
+        <option value="">— choose —</option>${opts}
+      </select>
+      <div class="feedback" id="hlfb-${i}"></div>
+    </div>`;
+  });
+}
+function checkHL(){
+  let corr=0;
+  hlData.forEach((item,i)=>{
+    const sel=document.getElementById(`hl-${i}`);
+    const fb=document.getElementById(`hlfb-${i}`);
+    if(sel.value===item.answer){sel.classList.add('correct');sel.classList.remove('wrong');fb.textContent='✔ Correct!';fb.className='feedback correct';corr++;}
+    else{sel.classList.add('wrong');sel.classList.remove('correct');fb.textContent=`✘ Answer: ${item.answer}`;fb.className='feedback wrong';}
+  });
+  scores.hl=corr;
+  document.getElementById('hl-result').textContent=`Score: ${corr}/6`;
+  updateScore();
+}
+function resetHL(){
+  scores.hl=0;
+  hlData.forEach((_,i)=>{
+    const s=document.getElementById(`hl-${i}`);s.value='';s.className='hl-select';
+    document.getElementById(`hlfb-${i}`).textContent='';document.getElementById(`hlfb-${i}`).className='feedback';
+  });
+  document.getElementById('hl-result').textContent='';updateScore();
+}
+buildHL();
+
+/* ════════════════════════
+   EX 4 — PEOPLE VOCAB
+════════════════════════ */
+const ex4Data=[
+  {sentence:"Another 50 people died today, all ___ of the famine.", answer:"victims"},
+  {sentence:"Over 5 million ___ have fled the war and are seeking shelter in neighbouring countries.", answer:"refugees"},
+  {sentence:"It was the worst road accident the country has ever seen, with over 120 ___.", answer:"casualties"},
+  {sentence:"A: Were there any ___ when the ship sank? B: I'm afraid not.", answer:"survivors"},
+  {sentence:"The ___ and ___ were left lying on the battlefield; it was a disgrace.", answer:"dead,wounded", dual:true},
+  {sentence:"The number of economic ___ entering the country each year has increased sharply.", answer:"migrants"},
+];
+function buildPeople(){
+  const c=document.getElementById('ex4-container');
+  c.innerHTML='';
+  ex4Data.forEach((item,i)=>{
+    if(item.dual){
+      c.innerHTML+=`<div class="ex-card">
+        <div class="q-num">Sentence ${i+1}</div>
+        <div class="q-text">${item.sentence.replace('___','<span style="color:var(--blue);font-weight:600">___</span>').replace('___','<span style="color:var(--blue);font-weight:600">___</span>')}</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <input class="fitb-input" id="ppl-${i}a" placeholder="first blank…" autocomplete="off">
+          <input class="fitb-input" id="ppl-${i}b" placeholder="second blank…" autocomplete="off">
+        </div>
+        <div class="feedback" id="pplfb-${i}"></div>
+      </div>`;
+    } else {
+      c.innerHTML+=`<div class="ex-card">
+        <div class="q-num">Sentence ${i+1}</div>
+        <div class="q-text">${item.sentence.replace('___','<span style="color:var(--blue);font-weight:600">___</span>')}</div>
+        <input class="fitb-input" id="ppl-${i}" placeholder="Type answer…" autocomplete="off">
+        <div class="feedback" id="pplfb-${i}"></div>
+      </div>`;
+    }
+  });
+}
+function checkPeople(){
+  let corr=0;
+  ex4Data.forEach((item,i)=>{
+    const fb=document.getElementById(`pplfb-${i}`);
+    if(item.dual){
+      const a=document.getElementById(`ppl-${i}a`).value.trim().toLowerCase();
+      const b=document.getElementById(`ppl-${i}b`).value.trim().toLowerCase();
+      const answers=item.answer.split(',');
+      const ok=(a===answers[0]&&b===answers[1])||(a===answers[1]&&b===answers[0]);
+      [document.getElementById(`ppl-${i}a`),document.getElementById(`ppl-${i}b`)].forEach(el=>{
+        el.classList.toggle('correct',ok);el.classList.toggle('wrong',!ok);
+      });
+      if(ok){fb.textContent='✔ Correct!';fb.className='feedback correct';corr++;}
+      else{fb.textContent=`✘ Answers: ${answers.join(' and ')}`;fb.className='feedback wrong';}
+    } else {
+      const inp=document.getElementById(`ppl-${i}`);
+      const val=inp.value.trim().toLowerCase();
+      if(val===item.answer){inp.classList.add('correct');inp.classList.remove('wrong');fb.textContent='✔ Correct!';fb.className='feedback correct';corr++;}
+      else{inp.classList.add('wrong');inp.classList.remove('correct');fb.textContent=`✘ Answer: ${item.answer}`;fb.className='feedback wrong';}
+    }
+  });
+  scores.ppl=corr;
+  document.getElementById('ex4-result').textContent=`Score: ${corr}/6`;
+  updateScore();
+}
+function resetPeople(){
+  scores.ppl=0;
+  ex4Data.forEach((_,i)=>{
+    ['',  'a','b'].forEach(s=>{const el=document.getElementById(`ppl-${i}${s}`);if(el){el.value='';el.className='fitb-input';}});
+    const fb=document.getElementById(`pplfb-${i}`);fb.textContent='';fb.className='feedback';
+  });
+  document.getElementById('ex4-result').textContent='';updateScore();
+}
+buildPeople();
+
+/* ════════════════════════
+   EX 5 — DISEASES
+════════════════════════ */
+const diseasePairs=[
+  ["Caused by a mosquito bite; common in tropical regions","malaria"],
+  ["Can be caught from an infected animal's bite; affects the nervous system","rabies"],
+  ["Destroys the body's immune system; often spread through blood contact","AIDS"],
+  ["Causes severe diarrhoea and vomiting; spread through contaminated water","cholera"],
+  ["Similar to cholera; caused by bacteria in infected food or water","typhoid"],
+];
+const shuffledDis=[...diseasePairs].sort(()=>Math.random()-0.5).map(p=>p[1]);
+let disState={selL:null,selR:null,matched:0};
+
+function buildDisease(){
+  const L=document.getElementById('disease-left');
+  const R=document.getElementById('disease-right');
+  L.innerHTML='';R.innerHTML='';
+  diseasePairs.forEach((pair,i)=>{
+    L.innerHTML+=`<div class="match-item" id="dl-${i}" onclick="selDisL(${i})">${pair[0]}</div>`;
+  });
+  shuffledDis.forEach((d,i)=>{
+    R.innerHTML+=`<div class="match-item" id="dr-${i}" onclick="selDisR(${i})" data-dis="${d}">${d}</div>`;
+  });
+  disState={selL:null,selR:null,matched:0};
+  scores.dis=0;
+  document.getElementById('dis-result').textContent='';
+}
+function selDisL(i){
+  const el=document.getElementById(`dl-${i}`);
+  if(el.classList.contains('matched')) return;
+  document.querySelectorAll('#disease-left .match-item').forEach(e=>e.classList.remove('selected'));
+  el.classList.add('selected');
+  disState.selL=i;
+  tryDis();
+}
+function selDisR(i){
+  const el=document.getElementById(`dr-${i}`);
+  if(el.classList.contains('matched')) return;
+  document.querySelectorAll('#disease-right .match-item').forEach(e=>e.classList.remove('selected'));
+  el.classList.add('selected');
+  disState.selR=i;
+  tryDis();
+}
+function tryDis(){
+  if(disState.selL===null||disState.selR===null) return;
+  const li=disState.selL, ri=disState.selR;
+  const lEl=document.getElementById(`dl-${li}`);
+  const rEl=document.getElementById(`dr-${ri}`);
+  if(diseasePairs[li][1]===rEl.dataset.dis){
+    lEl.classList.replace('selected','matched');
+    rEl.classList.replace('selected','matched');
+    disState.matched++;scores.dis++;
+    document.getElementById('dis-result').textContent=disState.matched===5?`✔ All matched! Score: 5/5`:`${disState.matched}/5 matched`;
+  } else {
+    lEl.classList.add('wrong-flash');rEl.classList.add('wrong-flash');
+    setTimeout(()=>{lEl.classList.remove('wrong-flash','selected');rEl.classList.remove('wrong-flash','selected');},700);
+  }
+  disState.selL=null;disState.selR=null;
+  updateScore();
+}
+function resetDisease(){buildDisease();updateScore();}
+buildDisease();
+
+/* ════════════════════════
+   EX 6 — INJURE VS DAMAGE
+════════════════════════ */
+const ex6Data=[
+  {sentence:"Fifty people were ___ when the bridge collapsed.",            answer:"injured",  opts:["injured","damaged"]},
+  {sentence:"The earthquake ___ hundreds of buildings in the city centre.", answer:"damaged",  opts:["injured","damaged"]},
+  {sentence:"Several firefighters were ___ in the blaze.",                 answer:"injured",  opts:["injured","damaged"]},
+  {sentence:"The flood ___ thousands of homes across the region.",         answer:"damaged",  opts:["injured","damaged"]},
+  {sentence:"Children were badly ___ in the explosion near the school.",   answer:"injured",  opts:["injured","damaged"]},
+  {sentence:"The hurricane ___ fishing boats along the coast.",            answer:"damaged",  opts:["injured","damaged"]},
+  {sentence:"No one was ___ when the volcano erupted — the area had been evacuated.", answer:"injured", opts:["injured","damaged"]},
+  {sentence:"The landslide ___ roads and cut off three mountain villages.",answer:"damaged",  opts:["injured","damaged"]},
+];
+
+function buildEx6(){
+  const c=document.getElementById('ex6-container');
+  c.innerHTML='';
+  ex6Data.forEach((item,i)=>{
+    const opts=item.opts.map((o,j)=>`
+      <button class="mc-btn" id="inj-${i}-${j}" onclick="selectInj(${i},${j})">
+        <span class="mc-letter">${['A','B'][j]}</span><span>${o}</span>
+      </button>`).join('');
+    c.innerHTML+=`<div class="ex-card">
+      <div class="q-num">Sentence ${i+1}</div>
+      <div class="q-text">${item.sentence.replace('___','<strong style="color:var(--blue)">___</strong>')}</div>
+      <div class="mc-options" style="grid-template-columns:1fr 1fr;max-width:340px">${opts}</div>
+      <div class="feedback" id="injfb-${i}"></div>
+    </div>`;
+  });
+}
+let injDone=new Array(8).fill(false);
+function selectInj(q,opt){
+  if(injDone[q]) return;
+  injDone[q]=true;
+  const corr=ex6Data[q].opts.indexOf(ex6Data[q].answer);
+  for(let j=0;j<2;j++){
+    const b=document.getElementById(`inj-${q}-${j}`);
+    b.disabled=true;
+    if(j===corr) b.classList.add('correct');
+    else if(j===opt&&opt!==corr) b.classList.add('wrong');
+  }
+  const fb=document.getElementById(`injfb-${q}`);
+  if(opt===corr){fb.textContent=`✔ Correct! "${ex6Data[q].answer}" — used for ${ex6Data[q].answer==='injured'?'people':'things'}.`;fb.className='feedback correct';scores.inj++;}
+  else{fb.textContent=`✘ Answer: "${ex6Data[q].answer}"`;fb.className='feedback wrong';}
+  const done=injDone.filter(Boolean).length;
+  document.getElementById('ex6-result').textContent=done===8?`Score: ${scores.inj}/8`:`${done}/8 answered`;
+  updateScore();
+}
+buildEx6();
+updateScore();
+</script>
+</body>
+</html>
